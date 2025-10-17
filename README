@@ -1,0 +1,24 @@
+#Para hacer correr el contenedor con mysql
+# MYSQL_ROOT_PASSWORD es la contraseña de root
+# MYSQL_ROOT_HOST con % indicamos que el usuario root pueda iniciar sesión
+# --mount indica el volumen a montar donde dst es la ubicación del volumen dentro del contenedor
+# -d en segundo plano
+# -v como alternativa a --mount
+sudo docker run -p 3309:3306 --name contenedor-mysql -e MYSQL_ROOT_PASSWORD=temporal -e MYSQL_ROOT_HOST=% \
+    --mount src=mysql-volumen,dst=/var/lib/mysql -d mysql:latest
+
+#Para borrar un volumen
+sudo docker volume rm node-volumen
+
+#Para listar los volúmenes
+sudo docker volume ls
+
+#Para inspeccionar un volumen
+sudo docker volume inspect mysql-volumen
+
+#Limpiar referencias de los volumenes no utilizados
+sudo docker prune volumes
+
+#Otro ejemplo para node:
+sudo docker run -p 3000:3000 --name node-contenedor-volumen \ 
+    --mount src=node-volumen,dst=/usr/src/app -d node:latest
